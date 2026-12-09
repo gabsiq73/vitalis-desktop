@@ -47,8 +47,8 @@ function AdjustModal({ item, onConfirm, onClose }: AdjustModalProps) {
     try {
       await onConfirm(item.productId, adjustment);
       onClose();
-    } catch {
-      setError('Erro ao ajustar estoque. Tente novamente.');
+    } catch (err) {
+      setError(parseApiError(err));
     } finally {
       setLoading(false);
     }
@@ -60,7 +60,7 @@ function AdjustModal({ item, onConfirm, onClose }: AdjustModalProps) {
         <p className="text-label-sm text-on-surface-variant uppercase mb-1">Produto Selecionado</p>
         <p className="font-bold text-on-surface text-body-lg">{item.productName}</p>
         <p className="text-primary mt-1 text-sm">
-          Estoque atual:{' '}
+          Estoque disponível:{' '}
           <span className="font-bold">{item.quantityInStock.toLocaleString('pt-BR')}</span> unidades
         </p>
       </div>
@@ -100,7 +100,7 @@ function AdjustModal({ item, onConfirm, onClose }: AdjustModalProps) {
 
       {validAdjustment && (
         <div className={`p-3 rounded-lg text-sm font-semibold ${adjustment > 0 ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
-          Novo estoque previsto:{' '}
+          Novo saldo disponível previsto:{' '}
           <span className="font-black">
             {(item.quantityInStock + adjustment).toLocaleString('pt-BR')} unidades
           </span>
@@ -349,7 +349,7 @@ export function StockPage() {
               <thead>
                 <tr className="bg-surface-container-low border-b border-outline-variant">
                   <th className="px-6 py-4 text-label-sm text-on-surface-variant uppercase"><SortableHeader label="Produto" field="productName" sort={sort} onSort={setSort} defaultDir="asc" /></th>
-                  <th className="px-6 py-4 text-label-sm text-on-surface-variant uppercase"><SortableHeader label="Qtd. Atual" field="quantityInStock" sort={sort} onSort={setSort} defaultDir="desc" /></th>
+                  <th className="px-6 py-4 text-label-sm text-on-surface-variant uppercase"><SortableHeader label="Disponível" field="quantityInStock" sort={sort} onSort={setSort} defaultDir="desc" /></th>
                   <th className="px-6 py-4 text-label-sm text-on-surface-variant uppercase"><SortableHeader label="Qtd. Mínima" field="minimumStock" sort={sort} onSort={setSort} defaultDir="desc" /></th>
                   <th className="px-6 py-4 text-label-sm text-on-surface-variant uppercase"><SortableHeader label="Status" field="status" sort={sort} onSort={setSort} defaultDir="asc" /></th>
                   <th className="px-6 py-4 text-label-sm text-on-surface-variant uppercase text-right">Ações</th>

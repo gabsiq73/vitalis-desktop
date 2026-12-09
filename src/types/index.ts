@@ -1,3 +1,27 @@
+export type AccountPayableCategory = 'PURCHASE' | 'FIXED_COST';
+
+export interface AccountPayableRequestDTO {
+  name?: string;
+  supplier: string;
+  category: AccountPayableCategory;
+  amount: number;
+  purchaseDate: string;
+  dueDate: string;
+}
+
+export interface AccountPayablePaymentRequestDTO {
+  paidDate: string;
+  paymentDescription?: string;
+}
+
+export interface AccountPayableResponseDTO extends Omit<AccountPayableRequestDTO, 'name' | 'supplier'> {
+  id: string;
+  name: string;
+  supplier: string | null;
+  paidDate: string | null;
+  paymentDescription: string | null;
+}
+
 export interface SpringPage<T> {
   content: T[];
   totalElements: number;
@@ -103,6 +127,7 @@ export type StockStatus = 'NORMAL' | 'LOW_STOCK' | 'OUT_OF_STOCK';
 export interface StockResponseDTO {
   productId: string;
   productName: string;
+  /** Quantidade disponível após as reservas de pedidos em aberto. */
   quantityInStock: number;
   minimumStock: number;
   status: StockStatus;

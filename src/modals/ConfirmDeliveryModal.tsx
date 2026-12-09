@@ -103,7 +103,7 @@ export function ConfirmDeliveryModal({ orderId, onClose, onSuccess }: Props) {
         {loading ? <p className="text-sm text-on-surface-variant">Carregando pedido...</p> : !order ? <button type="button" onClick={() => setRetry(value => value + 1)} className="text-primary text-sm">Tentar novamente</button> : <>
           <p className="text-sm text-on-surface-variant">Pedido {formatOrderId(order.id)} · {order.clientName}</p>
           {unavailable ? <p role="alert" className="text-sm text-error">Este pedido já foi entregue ou cancelado. Atualize a lista.</p> : <>
-            <p className="text-sm text-on-surface-variant">{gasItems.length ? 'Revise o recebimento do gás antes de confirmar. Os dados abaixo preservam a seleção do pedido.' : 'Confirma a entrega dos itens deste pedido? A baixa do estoque de água será realizada.'}</p>
+            <p className="text-sm text-on-surface-variant">{gasItems.length ? 'Revise o recebimento do gás antes de confirmar. Os dados abaixo preservam a seleção do pedido.' : 'Confirma a entrega dos itens deste pedido? A confirmação efetiva a saída da água reservada.'}</p>
             {registerLoan && <p className="text-sm text-slate-700">Empréstimo adicional: {loanQuantity} vasilhame(s) para {order.clientName}.</p>}
             <button type="button" disabled={saving} onClick={() => setPaymentReviewed(false)} className="text-sm font-semibold text-primary">Revisar pagamento e vasilhames</button>
             <fieldset disabled={saving} className="space-y-4">

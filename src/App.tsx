@@ -22,6 +22,7 @@ import { ReportsPage } from './pages/ReportsPage';
 import { CashRegisterPage } from './pages/CashRegisterPage';
 import { ClosingPage } from './pages/ClosingPage';
 import { DebtorsPage } from './pages/DebtorsPage';
+import { AccountsPayablePage } from './pages/AccountsPayablePage';
 import { useDeliveryNotifications } from './hooks/useDeliveryNotifications';
 
 function ProtectedLayout() {
@@ -76,6 +77,7 @@ function App() {
             <Route path="/cash-register" element={<CashRegisterPage />} />
             <Route path="/closing" element={<ClosingPage />} />
             <Route path="/debtors" element={<DebtorsPage />} />
+            <Route path="/accounts-payable" element={<AccountsPayablePage />} />
             <Route path="/orders/:id" element={<OrderDetailPage />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>

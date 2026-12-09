@@ -46,6 +46,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { icon: 'propane_tank', label: 'Vasilhames', path: '/bottles' },
       { icon: 'money_off', label: 'Contas a receber', path: '/debtors' },
+      { icon: 'receipt_long', label: 'Contas a pagar', path: '/accounts-payable' },
       { icon: 'payments', label: 'Acertos de Gás', path: '/gas-settlements' },
       { icon: 'assessment', label: 'Relatórios', path: '/reports' },
     ],
