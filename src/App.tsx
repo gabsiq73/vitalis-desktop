@@ -19,6 +19,7 @@ import { UsersPage } from './pages/UsersPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { GasSettlementsPage } from './pages/GasSettlementsPage';
 import { ReportsPage } from './pages/ReportsPage';
+import { PrintableOrdersPage } from './pages/PrintableOrdersPage';
 import { CashRegisterPage } from './pages/CashRegisterPage';
 import { ClosingPage } from './pages/ClosingPage';
 import { DebtorsPage } from './pages/DebtorsPage';
@@ -43,7 +44,7 @@ function ProtectedLayout() {
   if (!isAuthenticated) return <Navigate to="/login" replace />;
 
   return (
-    <div className="flex bg-background min-h-screen">
+    <div className="protected-layout flex bg-background min-h-screen">
       <Sidebar />
       <div className="flex-1 min-w-0">
         <Outlet />
@@ -74,6 +75,7 @@ function App() {
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/gas-settlements" element={<GasSettlementsPage />} />
             <Route path="/reports" element={<ReportsPage />} />
+            <Route path="/reports/orders" element={<PrintableOrdersPage />} />
             <Route path="/cash-register" element={<CashRegisterPage />} />
             <Route path="/closing" element={<ClosingPage />} />
             <Route path="/debtors" element={<DebtorsPage />} />

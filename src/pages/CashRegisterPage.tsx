@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useNotification } from '../hooks/useNotification';
 import { ConfirmModal } from '../components/ConfirmModal';
@@ -168,6 +168,11 @@ export function CashRegisterPage() {
             Atualizar
           </button>
         </div>
+
+        <Link to={`/reports/orders?date=${selectedDate}`} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">
+          <span className="material-symbols-outlined text-base" aria-hidden="true">print</span>
+          Relatório de Pedidos e Caixa
+        </Link>
 
         {/* Summary banner */}
         <div className="bg-white border border-slate-200 rounded-xl shadow-card overflow-hidden">

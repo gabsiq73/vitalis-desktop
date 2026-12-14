@@ -48,7 +48,10 @@ const NAV_GROUPS: NavGroup[] = [
       { icon: 'money_off', label: 'Contas a receber', path: '/debtors' },
       { icon: 'receipt_long', label: 'Contas a pagar', path: '/accounts-payable' },
       { icon: 'payments', label: 'Acertos de Gás', path: '/gas-settlements' },
-      { icon: 'assessment', label: 'Relatórios', path: '/reports' },
+      { icon: 'assessment', label: 'Relatórios', path: '/reports', children: [
+        { icon: 'bar_chart', label: 'Visão geral', path: '/reports' },
+        { icon: 'print', label: 'Pedidos e Caixa', path: '/reports/orders' },
+      ] },
     ],
   },
   {
@@ -66,7 +69,7 @@ export function Sidebar() {
 
   function isActive(path: string): boolean {
     if (pathname === path) return true;
-    if (path !== '/dashboard' && pathname.startsWith(path + '/')) return true;
+    if (path !== '/dashboard' && path !== '/reports' && pathname.startsWith(path + '/')) return true;
     return false;
   }
 

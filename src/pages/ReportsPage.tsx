@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { TopBar } from '../components/TopBar';
 import {
@@ -149,6 +150,11 @@ export function ReportsPage() {
       <TopBar title="Relatórios" subtitle="Visão geral do desempenho e estatísticas do negócio" />
 
       <main className="p-6 max-w-7xl mx-auto w-full space-y-6">
+
+        <Link to="/reports/orders" className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">
+          <span className="material-symbols-outlined text-base" aria-hidden="true">print</span>
+          Relatório de Pedidos e Caixa
+        </Link>
 
         {/* Period filter */}
         <div className="flex items-center gap-2">

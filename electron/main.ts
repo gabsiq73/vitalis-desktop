@@ -204,6 +204,17 @@ else {
       app.relaunch()
       app.quit()
     })
+    ipcMain.handle('vitalis:print-order-report', event => {
+      if (event.sender !== win?.webContents || new URL(event.sender.getURL()).hash.split('?')[0] !== '#/reports/orders') {
+        throw Error('Relatório indisponível')
+      }
+      return new Promise<void>((resolve, reject) => {
+        event.sender.print({ pageSize: 'A4' }, (success, reason) => {
+          if (success || reason === 'Print job canceled') resolve()
+          else reject(Error(reason))
+        })
+      })
+    })
     win = new BrowserWindow({
       title: 'Vitalis',
       icon: path.join(root, 'dist', 'icon_vitalis.ico'),

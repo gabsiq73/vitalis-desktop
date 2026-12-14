@@ -28,3 +28,30 @@ body {
   white-space: nowrap;
   direction: ltr;
 }
+
+@media print {
+  body:has(.printable-orders-page) {
+    background: white;
+    color: black;
+  }
+
+  .protected-layout:has(.printable-orders-page) {
+    display: block;
+    min-height: 0;
+    background: white;
+  }
+
+  .protected-layout:has(.printable-orders-page) > :not(:has(.printable-orders-page)),
+  #root:has(.printable-orders-page) > :not(.protected-layout) {
+    display: none;
+  }
+
+  .printable-orders-page h2 {
+    break-after: avoid;
+  }
+
+  .printable-orders-page tr,
+  .printable-orders-page dl {
+    break-inside: avoid;
+  }
+}
