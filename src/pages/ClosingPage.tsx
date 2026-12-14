@@ -9,8 +9,8 @@ import type { ClosingValues, MonthlyClosingDTO } from '../types/closing';
 const columns: { key: keyof ClosingValues; label: string }[] = [
   { key: 'waterProfit', label: 'Vendas água' }, { key: 'gasProfit', label: 'Vendas gás' },
   { key: 'purchases', label: 'Compras' }, { key: 'expenses', label: 'Despesas' },
-  { key: 'withdrawals', label: 'Retirada' },
   { key: 'dailyBalance', label: 'Saldo do dia' }, { key: 'accumulatedBalance', label: 'Saldo do mês' },
+  { key: 'withdrawals', label: 'Retirada' },
 ];
 
 export function ClosingPage() {
@@ -72,8 +72,9 @@ export function ClosingPage() {
                 <tr className="border-b border-slate-200">
                   <th scope="col" rowSpan={2} className="sticky left-0 z-10 border-r border-slate-200 bg-slate-50 px-4 py-3 text-left font-semibold text-slate-600">Data</th>
                   <th scope="colgroup" colSpan={2} className="border-r border-slate-200 bg-blue-50/70 px-4 py-2.5 text-center font-semibold uppercase tracking-wider text-primary">Vendas</th>
-                  <th scope="colgroup" colSpan={3} className="border-r border-slate-200 bg-slate-50 px-4 py-2.5 text-center font-semibold uppercase tracking-wider text-slate-600">Saídas</th>
-                  <th scope="colgroup" colSpan={2} className="bg-teal/5 px-4 py-2.5 text-center font-semibold uppercase tracking-wider text-teal-dim">Resultado</th>
+                  <th scope="colgroup" colSpan={2} className="border-r border-slate-200 bg-slate-50 px-4 py-2.5 text-center font-semibold uppercase tracking-wider text-slate-600">Saídas</th>
+                  <th scope="colgroup" colSpan={2} className="border-r border-slate-200 bg-teal/5 px-4 py-2.5 text-center font-semibold uppercase tracking-wider text-teal-dim">Resultado</th>
+                  <th scope="colgroup" className="bg-slate-50 px-4 py-2.5 text-center font-semibold uppercase tracking-wider text-slate-600">Retirada</th>
                 </tr>
                 <tr className="border-b border-slate-200">{columns.map(c => <th scope="col" className={`px-4 py-3 text-right font-semibold ${c.key === 'dailyBalance' || c.key === 'accumulatedBalance' ? 'bg-teal/5 text-teal-dim' : 'bg-slate-50 text-slate-600'} ${c.key === 'gasProfit' || c.key === 'withdrawals' ? 'border-r border-slate-200' : ''}`} key={c.key}>{c.label}</th>)}</tr>
               </thead>
